@@ -97,7 +97,9 @@ public class UseGlowstoneDustCallback {
             }
             world.setBlockAndUpdate(pos, Blocks.LIGHT.defaultBlockState().setValue(BlockStateProperties.LEVEL, level).setValue(BlockStateProperties.WATERLOGGED, waterlogged));
             player.swing(hand, SwingAnimation.DEFAULT, true);
-            world.playSound(null, pos, SoundEvents.POWDER_SNOW_PLACE, SoundSource.BLOCKS, 1f, 2f);
+            SoundEvents.POWDER_SNOW.placeSound().ifPresent(sound ->
+                world.playSound(null, pos, sound, SoundSource.BLOCKS, 1f, 2f)
+            );
             ((ServerLevel)world).sendParticles(
                     new DustParticleOptions(16759902, 1.0f),
                     pos.getX() + 0.5,

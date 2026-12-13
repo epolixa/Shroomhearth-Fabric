@@ -2,6 +2,7 @@ package com.epolixa.shroomhearth.event;
 
 import com.epolixa.shroomhearth.Shroomhearth;
 import com.epolixa.shroomhearth.ShroomhearthUtils;
+import net.fabricmc.fabric.impl.datagen.client.SoundTypeBuilderImpl;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -24,6 +25,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BellAttachType;
@@ -97,7 +99,9 @@ public class UseBlockOrientationToolCallback {
         world.setBlock(pos, nextState, Block.UPDATE_CLIENTS);
         world.updateNeighborsAt(pos, state.getBlock(), null);
         player.swing(hand, SwingAnimation.DEFAULT, true);
-        world.playSound(null, pos, state.getSoundType().getHitSound(), SoundSource.BLOCKS, 0.8f, 1.1f);
+        state.getSounds(world).breakSound().ifPresent(sound ->
+            world.playSound(null, pos, sound, SoundSource.BLOCKS, 0.8f, 1.1f)
+        );
         ShroomhearthUtils.grantAdvancement(player, Shroomhearth.MOD_ID, "tilt_controls", "tilt_controls");
         return InteractionResult.SUCCESS;
     }

@@ -35,7 +35,9 @@ public class UseEchoShardCallback {
                 if (!state.getValue(BlockStateProperties.CAN_SUMMON)) {
                     world.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.CAN_SUMMON, true));
                     player.swing(hand, SwingAnimation.DEFAULT, true);
-                    world.playSound(null, pos, SoundEvents.SCULK_SHRIEKER_BREAK, SoundSource.BLOCKS, 1f, 0.8f);
+                    SoundEvents.SCULK_SHRIEKER.breakSound().ifPresent(sound ->
+                        world.playSound(null, pos, sound, SoundSource.BLOCKS, 1f, 0.8f)
+                    );
                     if (!player.isCreative()) {
                         handItemStack.shrink(1);
                     }
