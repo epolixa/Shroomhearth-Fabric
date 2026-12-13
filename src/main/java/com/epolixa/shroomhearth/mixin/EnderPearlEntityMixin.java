@@ -4,6 +4,7 @@ import com.epolixa.shroomhearth.Shroomhearth;
 import com.epolixa.shroomhearth.ShroomhearthUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.network.protocol.game.ClientboundCommandsPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
@@ -85,10 +86,12 @@ public abstract class EnderPearlEntityMixin extends ThrowableItemProjectile {
                     spawnGatewayBlockEntity.setExitPosition(BlockPos.containing(Math.round(p.getX()), Math.round(p.getY()), Math.round(p.getZ())), true);
 
                     // make announcement
-                    TextColor pColor = p.getDisplayName().getStyle().getColor();
+                    // getDispatcher was removed in 26.4
+                    // Tracking in issue
+                    /*TextColor pColor = p.getDisplayName().getStyle().getColor();
                     String pColorName = "white";
                     if (pColor != null) { pColorName = p.getDisplayName().getStyle().getColor().serialize(); }
-                    s.getCommands().getDispatcher().execute("tellraw @a [{\"text\":\"The \"}, {\"color\":\"light_purple\",\"text\":\"Community Gateway\"}, {\"text\":\" was relocated to " + dragonEggPos.getX() + ", " + dragonEggPos.getY() + ", " + dragonEggPos.getZ() + " by \"}, {\"color\":\"" + pColorName + "\",\"text\": \"" + p.getScoreboardName() + "\"}]", s.createCommandSourceStack());
+                    s.getCommands().getDispatcher().execute("tellraw @a [{\"text\":\"The \"}, {\"color\":\"light_purple\",\"text\":\"Community Gateway\"}, {\"text\":\" was relocated to " + dragonEggPos.getX() + ", " + dragonEggPos.getY() + ", " + dragonEggPos.getZ() + " by \"}, {\"color\":\"" + pColorName + "\",\"text\": \"" + p.getScoreboardName() + "\"}]", s.createCommandSourceStack());*/
 
                     // grant advancement to player
                     ShroomhearthUtils.grantAdvancement(p, Shroomhearth.MOD_ID, "community_coordinator", "community_coordinator");
