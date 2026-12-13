@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "#minecraft:diamond_ores",
+    "#minecraft:clonable_maps",
     "minecraft:coal_block",
     "minecraft:copper_block",
     "minecraft:diamond",
