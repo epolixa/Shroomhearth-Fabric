@@ -94,7 +94,7 @@ public abstract class BeaconBlockEntityMixin extends BlockEntity {
                             if (!sb.toString().isEmpty()) {
                                 // send a title message to the player
                                 //sendSubtitleToPlayer("{\"text\":\""+sb.toString()+"\","+"\"color\":\""+ShroomhearthUtils.getDyeHex(color)+"\","+"\"bold\":"+frontText.hasGlowingText()+(showIllagerAlt?",\"font\":\"illageralt\"}]":"}"), player);
-                                sendSubtitleToPlayer2(sb.toString(), player, TextColor.fromRgb(color.getTextColor()), frontText.hasGlowingText(), showIllagerAlt);
+                                sendSubtitleToPlayer2(sb.toString(), player, TextColor.parseColor(ShroomhearthUtils.getDyeHex(color)).getOrThrow(), frontText.hasGlowingText(), showIllagerAlt);
 
                                 // grant advancement to player
                                 ShroomhearthUtils.grantAdvancement(player, Shroomhearth.MOD_ID, "liminal_message", "liminal_message");
